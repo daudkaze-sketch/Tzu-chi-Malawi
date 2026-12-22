@@ -1,21 +1,27 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import en from '../locales/en.json';
+import zhTW from '../locales/zh-TW.json';
 
 type Locale = 'en' | 'zh-TW';
 
-const LocaleContext = createContext({
-  locale: 'en' as Locale,
-  setLocale: (l: Locale) => {},
-  t: (path: string) => '',
+const LocaleContext = createContext<{
+  locale: Locale;
+  setLocale: (l: Locale) => void;
+  t: (path: string) => string;
+}>({
+  locale: 'en',
+  setLocale: () => {},
+  t: (path: string) => path,
 });
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocale] = useState<Locale>(() => {
     try {
       const stored = localStorage.getItem('locale');
-      return (stored as Locale) || 'en';
-    } catch (e) {
+      return stored === 'zh-TW' ? 'zh-TW' : 'en';
+    } catch {
       return 'en';
     }
   });
@@ -23,26 +29,16 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       localStorage.setItem('locale', locale);
-    } catch (e) {}
+    } catch {}
   }, [locale]);
 
-  const translations = useMemo(() => {
-    // Lazy-load JSON files
-    try {
-      if (locale === 'zh-TW') return require('../locales/zh-TW.json');
-      return require('../locales/en.json');
-    } catch (e) {
-      return require('../locales/en.json');
-    }
-  }, [locale]);
+  const translations = useMemo(() => (locale === 'zh-TW' ? zhTW : en), [locale]);
 
-  const t = (path: string) => {
-    const parts = path.split('.');
-    // @ts-ignore
-    let curr = translations;
-    for (const p of parts) {
-      if (!curr) return path;
-      curr = curr[p];
+  const t = (path: string): string => {
+    let curr: unknown = translations;
+    for (const p of path.split('.')) {
+      if (!curr || typeof curr !== 'object') return path;
+      curr = (curr as Record<string, unknown>)[p];
     }
     return typeof curr === 'string' ? curr : path;
   };

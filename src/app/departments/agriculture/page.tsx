@@ -25,7 +25,6 @@ export default function AgricultureDepartmentPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Activity submitted:', formData);
     alert('Activity added successfully!');
     setFormData({
       activityName: '',
