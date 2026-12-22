@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, Camera, Video, FileText, Download, Upload, FolderOpen } from 'lucide-react';
+import { ArrowLeft, Camera, Video, FileText, Download, Upload, FolderOpen , type LucideIcon } from 'lucide-react';
 
 export default function MediaDepartmentPage() {
   return (
@@ -73,7 +73,7 @@ function DepartmentModule({
 }: {
   title: string;
   description: string;
-  icon: any;
+  icon: LucideIcon;
   href: string;
   color: string;
 }) {

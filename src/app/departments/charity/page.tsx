@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, Home, Truck, Users, Heart, MapPin, FileText, Activity } from 'lucide-react';
+import { ArrowLeft, Home, Truck, Users, Heart, MapPin, FileText , type LucideIcon } from 'lucide-react';
 
 export default function CharityDepartmentPage() {
   return (
@@ -73,7 +73,7 @@ function DepartmentModule({
 }: {
   title: string;
   description: string;
-  icon: any;
+  icon: LucideIcon;
   href: string;
   color: string;
 }) {

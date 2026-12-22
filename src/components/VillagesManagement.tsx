@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { MapPin, Plus, Edit2, Trash2, Users, X, Calendar } from 'lucide-react';
+import { MapPin, Plus, Edit2, Trash2, Users, Calendar } from 'lucide-react';
 
 interface Village {
   id: string;

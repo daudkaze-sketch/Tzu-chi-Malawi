@@ -5,7 +5,7 @@ import { saveMultipleFilesWithDateStructure } from '@/lib/fileUtils';
 const prisma = new PrismaClient();
 export const dynamic = 'force-dynamic';
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const surveys = await prisma.survey.findMany({
       orderBy: { createdAt: 'desc' },
@@ -26,18 +26,11 @@ export async function POST(request: NextRequest) {
     if (contentType.includes('multipart/form-data')) {
       const formData = await request.formData();
       
-      const surveyTitle = formData.get('surveyTitle') as string;
       const surveyType = formData.get('surveyType') as string;
       const areaName = formData.get('areaName') as string;
-      const district = formData.get('district') as string;
       const date = formData.get('date') as string;
-      const surveyPersonName = formData.get('surveyPersonName') as string;
-      const surveyPersonRole = formData.get('surveyPersonRole') as string;
-      const isVolunteer = formData.get('isVolunteer') === 'true';
-      const affectedPeople = parseInt(formData.get('affectedPeople') as string) || 0;
       const householdsAffected = parseInt(formData.get('householdsAffected') as string) || 0;
       const volunteersAffected = parseInt(formData.get('volunteersAffected') as string) || 0;
-      const volunteerHouseholdsAffected = parseInt(formData.get('volunteerHouseholdsAffected') as string) || 0;
 
       // Handle file uploads
       const attachmentFiles = formData.getAll('attachments') as File[];
@@ -155,7 +148,6 @@ Attached Files: ${attachmentUrls.join(', ')}` : ''}
       
       const {
         areaName,
-        district,
         surveyType,
         numberOfHouseholdsAffected,
         numberOfInjured,

@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Plus, Users, FileUp, AlertCircle, X, Search, Download, Edit, Trash2 } from 'lucide-react';
+import { ArrowLeft, Plus, Users, FileUp, AlertCircle, X, Download, Edit, Trash2 } from 'lucide-react';
 
 interface BeneficiaryRecord {
   id: string;
@@ -54,7 +54,7 @@ export default function BeneficiaryManagementPage() {
 
   useEffect(() => {
     filterBeneficiaries();
-  }, [beneficiaries, searchTerm, filterCategory, filterPriority]);
+  }, [filterBeneficiaries]);
 
   const fetchBeneficiaries = async () => {
     try {
@@ -73,7 +73,7 @@ export default function BeneficiaryManagementPage() {
     }
   };
 
-  const filterBeneficiaries = () => {
+  const filterBeneficiaries = useCallback(() => {
     let filtered = beneficiaries;
 
     if (searchTerm) {
@@ -93,7 +93,7 @@ export default function BeneficiaryManagementPage() {
     }
 
     setFilteredBeneficiaries(filtered);
-  };
+  }, [beneficiaries, searchTerm, filterCategory, filterPriority]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -148,7 +148,7 @@ export default function BeneficiaryManagementPage() {
       for (let i = 1; i < lines.length; i++) {
         if (!lines[i].trim()) continue;
         const values = lines[i].split(',').map(v => v.trim());
-        const record: any = {};
+        const record: Record<string, unknown> = {};
         headers.forEach((header, index) => {
           record[header] = values[index] || '';
         });

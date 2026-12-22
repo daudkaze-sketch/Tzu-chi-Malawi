@@ -86,7 +86,7 @@ export default function DocumentsPage() {
       uploadFormData.append('date', formData.date);
       uploadFormData.append('description', formData.description);
 
-      selectedFiles.forEach((file, index) => {
+      selectedFiles.forEach((file) => {
         uploadFormData.append('files', file);
       });
 
@@ -263,7 +263,7 @@ export default function DocumentsPage() {
               <div>
                 <h4 className="text-sm font-medium text-gray-700 mb-2">Selected Files ({selectedFiles.length})</h4>
                 <div className="space-y-2">
-                  {selectedFiles.map((file, index) => (
+                  {selectedFiles.map((file) => (
                     <div key={index} className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
                       <div className="flex items-center space-x-3">
                         {getFileIcon(file.name)}

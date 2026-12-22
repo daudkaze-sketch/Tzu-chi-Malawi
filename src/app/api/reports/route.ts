@@ -5,7 +5,7 @@ import { saveMultipleFilesWithDateStructure } from '@/lib/fileUtils';
 const prisma = new PrismaClient();
 export const dynamic = 'force-dynamic';
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
 
     const reports = await prisma.dailyReport.findMany({
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       const uploadedFiles = await saveMultipleFilesWithDateStructure(images, 'reports', reportDate);
 
       // Add captions to uploaded files
-      imageData = uploadedFiles.map((file, index) => ({
+      imageData = uploadedFiles.map((file) => ({
         url: file.url,
         caption: formData.get(`caption_${index}`) as string || undefined,
       }));

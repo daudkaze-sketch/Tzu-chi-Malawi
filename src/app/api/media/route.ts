@@ -5,7 +5,7 @@ import { saveFileWithDateStructure } from '@/lib/fileUtils';
 const prisma = new PrismaClient();
 export const dynamic = 'force-dynamic';
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const media = await prisma.media.findMany({
       orderBy: { createdAt: 'desc' },
