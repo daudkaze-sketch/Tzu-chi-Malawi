@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
       const uploadedFiles = await saveMultipleFilesWithDateStructure(attachments, 'announcements', announcementDate);
 
       // Add original filenames to uploaded files
-      attachmentData = uploadedFiles.map((file) => ({
+      attachmentData = uploadedFiles.map((file, index) => ({
         url: file.url,
         name: attachments[index].name,
       }));

@@ -31,6 +31,12 @@ export async function POST(request: NextRequest) {
       const date = formData.get('date') as string;
       const householdsAffected = parseInt(formData.get('householdsAffected') as string) || 0;
       const volunteersAffected = parseInt(formData.get('volunteersAffected') as string) || 0;
+      const district = formData.get('district') as string;
+      const surveyPersonName = formData.get('surveyPersonName') as string;
+      const surveyPersonRole = formData.get('surveyPersonRole') as string;
+      const isVolunteer = formData.get('isVolunteer') === 'true';
+      const affectedPeople = parseInt(formData.get('affectedPeople') as string) || 0;
+      const volunteerHouseholdsAffected = parseInt(formData.get('volunteerHouseholdsAffected') as string) || 0;
 
       // Handle file uploads
       const attachmentFiles = formData.getAll('attachments') as File[];

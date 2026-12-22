@@ -52,10 +52,6 @@ export default function BeneficiaryManagementPage() {
     fetchBeneficiaries();
   }, []);
 
-  useEffect(() => {
-    filterBeneficiaries();
-  }, [filterBeneficiaries]);
-
   const fetchBeneficiaries = async () => {
     try {
       
@@ -94,6 +90,10 @@ export default function BeneficiaryManagementPage() {
 
     setFilteredBeneficiaries(filtered);
   }, [beneficiaries, searchTerm, filterCategory, filterPriority]);
+
+  useEffect(() => {
+    filterBeneficiaries();
+  }, [filterBeneficiaries]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
