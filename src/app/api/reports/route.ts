@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       const uploadedFiles = await saveMultipleFilesWithDateStructure(images, 'reports', reportDate);
 
       // Add captions to uploaded files
-      imageData = uploadedFiles.map((file) => ({
+      imageData = uploadedFiles.map((file, index) => ({
         url: file.url,
         caption: formData.get(`caption_${index}`) as string || undefined,
       }));
