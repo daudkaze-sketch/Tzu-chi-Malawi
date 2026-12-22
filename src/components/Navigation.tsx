@@ -11,9 +11,6 @@ export function Navigation() {
   const pathname = usePathname();
   const router = useRouter();
 
-  if (pathname === '/login') {
-    return null;
-  }
 
   const navItems = [
     { name: 'Dashboard', href: '/dashboard', icon: Home },
@@ -25,6 +22,10 @@ export function Navigation() {
   ];
 
   const { locale, setLocale, t } = useLocale();
+
+  if (pathname === '/login') {
+    return null;
+  }
 
   const logout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
@@ -76,7 +77,7 @@ export function Navigation() {
               <label className="text-sm text-blue-100">{t('nav.language')}:</label>
               <select
                 value={locale}
-                onChange={(e) => setLocale(e.target.value as any)}
+                onChange={(e) => setLocale(e.target.value as 'en' | 'zh-TW')}
                 className="rounded-md bg-white/5 text-sm text-white px-2 py-1"
               >
                 <option value="en">English</option>
@@ -129,7 +130,7 @@ export function Navigation() {
               <label className="text-sm text-blue-100">{t('nav.language')}:</label>
               <select
                 value={locale}
-                onChange={(e) => setLocale(e.target.value as any)}
+                onChange={(e) => setLocale(e.target.value as 'en' | 'zh-TW')}
                 className="rounded-md bg-white/5 text-sm text-white px-2 py-1"
               >
                 <option value="en">English</option>
