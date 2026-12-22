@@ -10,6 +10,7 @@ const publicApiPaths = [
   '/api/auth/request-code',
   '/api/auth/review',
   '/api/auth/verify-code',
+  '/api/auth/google',
 ];
 
 export async function proxy(request: NextRequest) {
