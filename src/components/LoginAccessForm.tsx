@@ -17,7 +17,13 @@ export function LoginAccessForm() {
   const [code, setCode] = useState('');
   const [adminCode, setAdminCode] = useState('');
   const [status, setStatus] = useState<FormStatus>('idle');
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(() => {
+    const error = searchParams.get('error');
+    if (error === 'pending-approval') return 'Your Google account is waiting for administrator approval.';
+    if (error === 'google-not-configured') return 'Google sign-in is not configured yet. Use private access below.';
+    if (error) return 'Google sign-in failed. Please try again.';
+    return '';
+  });
 
   const showView = (nextView: LoginView) => {
     setView(nextView);
@@ -125,6 +131,14 @@ export function LoginAccessForm() {
           {message}
         </div>
       )}
+
+      <a href="/api/auth/google" className="mb-5 flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-3 font-semibold text-gray-800 shadow-sm transition hover:bg-gray-50">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white font-black text-blue-600 ring-1 ring-gray-200">G</span>
+        Sign in with Google
+      </a>
+      <div className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-gray-400">
+        <span className="h-px flex-1 bg-gray-200" /> or use private access <span className="h-px flex-1 bg-gray-200" />
+      </div>
 
       {view === 'admin' && (
         <AuthCard

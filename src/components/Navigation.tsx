@@ -19,6 +19,7 @@ export function Navigation() {
     { name: 'Tasks', href: '/tasks', icon: Calendar },
     { name: 'Inventory', href: '/materials', icon: Box },
     { name: 'Announcements', href: '/announcements', icon: Megaphone },
+    { name: 'Users', href: '/admin/users', icon: Users },
   ];
 
   const { locale, setLocale, t } = useLocale();
