@@ -125,6 +125,17 @@ export function Navigation() {
                 </Link>
               );
             })}
+            <div className="flex items-center gap-3 px-3 py-2">
+              <label className="text-sm text-blue-100">{t('nav.language')}:</label>
+              <select
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as any)}
+                className="rounded-md bg-white/5 text-sm text-white px-2 py-1"
+              >
+                <option value="en">English</option>
+                <option value="zh-TW">繁體中文</option>
+              </select>
+            </div>
             <button
               type="button"
               onClick={logout}
