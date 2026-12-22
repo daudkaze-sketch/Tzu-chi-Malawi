@@ -33,8 +33,8 @@ export default function RootLayout({
       <body className="min-h-screen bg-gray-50 flex flex-col">
         <LanguageProvider>
           <Navigation />
+          <main className="flex-1">{children}</main>
         </LanguageProvider>
-        <main className="flex-1">{children}</main>
       </body>
     </html>
   );
