@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const announcements = await prisma.announcement.findMany({
       orderBy: { createdAt: 'desc' },
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
       const uploadedFiles = await saveMultipleFilesWithDateStructure(attachments, 'announcements', announcementDate);
 
       // Add original filenames to uploaded files
-      attachmentData = uploadedFiles.map((file, index) => ({
+      attachmentData = uploadedFiles.map((file) => ({
         url: file.url,
         name: attachments[index].name,
       }));

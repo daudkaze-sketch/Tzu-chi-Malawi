@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Upload, Camera, Video, FileText, X, Eye, Plus, Grid, List } from 'lucide-react';
+import { ArrowLeft, Camera, Video, X, Eye, Plus, Grid, List } from 'lucide-react';
 
 interface MediaFile {
   id: string;
@@ -321,7 +321,7 @@ export default function MediaLibraryPage() {
               <div>
                 <h4 className="text-sm font-medium text-gray-700 mb-2">Selected Files ({selectedFiles.length})</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {selectedFiles.map((file, index) => (
+                  {selectedFiles.map((file) => (
                     <div key={index} className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
                       <div className="flex items-center space-x-3">
                         {file.type.startsWith('video/') ? (

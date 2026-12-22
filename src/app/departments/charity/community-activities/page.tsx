@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Plus, Users, MapPin, Calendar, Activity, X } from 'lucide-react';
+import { ArrowLeft, Plus, Users, Calendar, Activity, X } from 'lucide-react';
 
 interface CommunityActivity {
   id: string;

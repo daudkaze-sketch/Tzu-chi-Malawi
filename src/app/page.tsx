@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BarChart3, Users, FileText, CheckCircle, AlertCircle, Megaphone } from 'lucide-react';
+import { BarChart3, Users, FileText, CheckCircle, AlertCircle, Megaphone , type LucideIcon } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -54,7 +54,7 @@ export default function Home() {
   );
 }
 
-function StatCard({ title, value, icon: Icon }: { title: string; value: string; icon: any }) {
+function StatCard({ title, value, icon: Icon }: { title: string; value: string; icon: LucideIcon }) {
   return (
     <div className="rounded-3xl border border-gray-200 bg-slate-50 p-6">
       <div className="flex items-center justify-between">
@@ -68,7 +68,7 @@ function StatCard({ title, value, icon: Icon }: { title: string; value: string; 
   );
 }
 
-function FeatureCard({ title, href, icon: Icon }: { title: string; href: string; icon: any }) {
+function FeatureCard({ title, href, icon: Icon }: { title: string; href: string; icon: LucideIcon }) {
   return (
     <Link href={href} className="rounded-3xl border border-gray-200 bg-white p-8 text-left shadow-sm hover:shadow-md transition">
       <div className="flex items-center justify-between">

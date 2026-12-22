@@ -5,7 +5,7 @@ import { saveMultipleFilesWithDateStructure } from '@/lib/fileUtils';
 const prisma = new PrismaClient();
 export const dynamic = 'force-dynamic';
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const documents = await prisma.media.findMany({
       where: { type: 'document' },

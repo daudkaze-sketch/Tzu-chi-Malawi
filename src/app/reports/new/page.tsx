@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function NewReportPage() {
   const [formData, setFormData] = useState({
@@ -114,8 +115,6 @@ export default function NewReportPage() {
     'Media',
     'Administration',
   ];
-
-  const statuses = ['not-started', 'in-progress', 'completed'];
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
@@ -297,7 +296,10 @@ export default function NewReportPage() {
                     {images.map((image, index) => (
                       <div key={index} className="border rounded-lg p-4 bg-gray-50">
                         <div className="flex items-start space-x-3">
-                          <img
+                          <Image
+                            width={80}
+                            height={80}
+                            unoptimized
                             src={URL.createObjectURL(image)}
                             alt={`Preview ${index + 1}`}
                             className="w-20 h-20 object-cover rounded-lg flex-shrink-0"

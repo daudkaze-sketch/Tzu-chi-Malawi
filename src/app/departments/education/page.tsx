@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, Briefcase, Users, FileText, Award } from 'lucide-react';
+import { ArrowLeft, Briefcase, Users, FileText, Award , type LucideIcon } from 'lucide-react';
 
 export default function EducationDepartmentPage() {
   return (
@@ -54,7 +54,7 @@ function DepartmentModule({
 }: {
   title: string;
   description: string;
-  icon: any;
+  icon: LucideIcon;
   href: string;
 }) {
   return (

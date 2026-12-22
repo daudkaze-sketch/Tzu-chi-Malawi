@@ -783,7 +783,7 @@ export default function SurveyPage() {
                 <div className="mt-4">
                   <h4 className="text-sm font-semibold text-gray-700 mb-2">Uploaded Files ({uploadedFiles.length})</h4>
                   <div className="space-y-2 max-h-48 overflow-y-auto">
-                    {uploadedFiles.map((file, index) => (
+                    {uploadedFiles.map((file) => (
                       <div key={index} className="flex items-center justify-between bg-gray-100 p-2 rounded">
                         <div className="flex items-center gap-2 flex-1">
                           {file.type.startsWith('video') ? (
