@@ -10,9 +10,11 @@ export async function POST() {
   const token = await readSessionToken(cookieStore.get(SESSION_COOKIE)?.value);
 
   if (token) {
-    await prisma.authSession.deleteMany({
-      where: { tokenHash: hashSecret(token) },
-    });
+    try {
+      await prisma.authSession.deleteMany({
+        where: { tokenHash: hashSecret(token) },
+      });
+    } catch {}
   }
 
   const response = NextResponse.json({ message: 'Logged out.' });
