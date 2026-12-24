@@ -2,14 +2,13 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { Menu, X, Home, FileText, Users, Calendar, Box, Megaphone, LogOut } from 'lucide-react';
 import { LanguageSelector, useLocale } from '@/lib/i18n';
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
 
 
   const navItems = [
@@ -30,8 +29,7 @@ export function Navigation() {
 
   const logout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
-    router.push('/login');
-    router.refresh();
+    window.location.href = '/login';
   };
 
   return (

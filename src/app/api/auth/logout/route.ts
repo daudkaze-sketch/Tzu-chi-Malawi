@@ -15,7 +15,14 @@ export async function POST() {
     });
   }
 
-  cookieStore.delete(SESSION_COOKIE);
-
-  return NextResponse.json({ message: 'Logged out.' });
+  const response = NextResponse.json({ message: 'Logged out.' });
+  response.cookies.set(SESSION_COOKIE, '', {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    expires: new Date(0),
+    maxAge: 0,
+  });
+  return response;
 }
