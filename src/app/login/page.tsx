@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Building2, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { LockKeyhole, ShieldCheck } from 'lucide-react';
 
 import { LoginAccessForm } from '@/components/LoginAccessForm';
 import { LanguageSelector } from '@/lib/i18n';
@@ -14,8 +14,9 @@ export default function LoginPage() {
           <div className="absolute -bottom-24 left-10 h-64 w-64 rounded-full bg-blue-300/10 blur-3xl" />
 
           <div className="relative flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/15">
-              <Building2 size={22} />
+            <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-white/15">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://tzuchivolunteer.tzuchi.org.sg/_resources/themes/tzsg/img/logo-tzuchi.png" alt="Tzu Chi" className="h-11 w-11 object-contain" />
             </div>
             <div>
               <p className="text-sm font-bold tracking-wide text-white">Tzu Chi Malawi</p>

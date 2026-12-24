@@ -39,8 +39,9 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link href="/dashboard" className="flex items-center space-x-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-sm font-black ring-1 ring-white/15">
-              TC
+            <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-white/15">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://tzuchivolunteer.tzuchi.org.sg/_resources/themes/tzsg/img/logo-tzuchi.png" alt="Tzu Chi" className="h-9 w-9 object-contain" />
             </span>
             <span className="text-xl font-bold tracking-tight">Tzu Chi Malawi</span>
           </Link>
