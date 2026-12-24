@@ -104,6 +104,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     () => () => {},
     () => {
       try {
+        if (document.cookie.split('; ').some((c) => c === 'locale=zh-TW')) return 'zh-TW';
         return localStorage.getItem('locale') === 'zh-TW' ? 'zh-TW' : 'en';
       } catch {
         return 'en';
@@ -118,6 +119,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     if (chosenLocale !== null) {
       try {
         localStorage.setItem('locale', chosenLocale);
+        document.cookie = `locale=${chosenLocale}; path=/; max-age=31536000; samesite=lax`;
       } catch {}
     }
     document.documentElement.lang = locale === 'zh-TW' ? 'zh-TW' : 'en';
