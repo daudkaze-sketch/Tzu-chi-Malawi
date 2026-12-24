@@ -12,6 +12,13 @@
     "step": "步驟"
   },
   "nav": {
+    "dashboard": "儀表板",
+    "dailyReports": "每日報告",
+    "attendance": "出席",
+    "tasks": "任務",
+    "inventory": "庫存",
+    "announcements": "公告",
+    "users": "使用者",
     "logout": "登出",
     "operations": "營運控制台",
     "language": "語言"

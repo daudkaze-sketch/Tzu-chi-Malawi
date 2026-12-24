@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X, Home, FileText, Users, Calendar, Box, Megaphone, LogOut } from 'lucide-react';
-import { useLocale } from '@/lib/i18n';
+import { LanguageSelector, useLocale } from '@/lib/i18n';
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,7 +22,7 @@ export function Navigation() {
     { name: 'Users', href: '/admin/users', icon: Users },
   ];
 
-  const { locale, setLocale, t } = useLocale();
+  const { t } = useLocale();
 
   if (pathname === '/login') {
     return null;
@@ -74,17 +74,7 @@ export function Navigation() {
               {t('nav.operations')}
             </span>
 
-            <div className="hidden items-center gap-3 md:flex">
-              <label className="text-sm text-blue-100">{t('nav.language')}:</label>
-              <select
-                value={locale}
-                onChange={(e) => setLocale(e.target.value as 'en' | 'zh-TW')}
-                className="rounded-md bg-white/5 text-sm text-white px-2 py-1"
-              >
-                <option value="en">English</option>
-                <option value="zh-TW">繁體中文</option>
-              </select>
-            </div>
+            <LanguageSelector className="hidden text-blue-100 md:flex" />
 
             <button
               type="button"
@@ -127,17 +117,7 @@ export function Navigation() {
                 </Link>
               );
             })}
-            <div className="flex items-center gap-3 px-3 py-2">
-              <label className="text-sm text-blue-100">{t('nav.language')}:</label>
-              <select
-                value={locale}
-                onChange={(e) => setLocale(e.target.value as 'en' | 'zh-TW')}
-                className="rounded-md bg-white/5 text-sm text-white px-2 py-1"
-              >
-                <option value="en">English</option>
-                <option value="zh-TW">繁體中文</option>
-              </select>
-            </div>
+            <LanguageSelector className="flex px-3 py-2 text-blue-100" />
             <button
               type="button"
               onClick={logout}
