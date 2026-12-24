@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowLeft, CheckCircle2, KeyRound, Loader2, Mail, Send, UserCheck } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Eye, EyeOff, KeyRound, Loader2, Mail, Send, UserCheck } from 'lucide-react';
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error';
 type LoginView = 'admin' | 'request' | 'code' | 'approved';
@@ -12,10 +12,12 @@ export function LoginAccessForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [view, setView] = useState<LoginView>('admin');
-  const [email, setEmail] = useState(ADMIN_EMAIL);
+  const [email, setEmailState] = useState(() => { try { return localStorage.getItem('login-email') || ADMIN_EMAIL; } catch { return ADMIN_EMAIL; } });
+  const setEmail = (value: string) => { setEmailState(value); try { localStorage.setItem('login-email', value); } catch {} };
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
   const [adminCode, setAdminCode] = useState('');
+  const [showAdminCode, setShowAdminCode] = useState(false);
   const [status, setStatus] = useState<FormStatus>('idle');
   const [message, setMessage] = useState(() => {
     const error = searchParams.get('error');
@@ -135,7 +137,7 @@ export function LoginAccessForm() {
         </div>
       )}
 
-      <a href="/api/auth/google" className="mb-5 flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-3 font-semibold text-gray-800 shadow-sm transition hover:bg-gray-50">
+      <a href="/api/auth/google" className="mb-5 flex w-full items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white px-4 py-4 text-lg font-bold text-gray-800 shadow transition hover:bg-gray-50">
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white font-black text-blue-600 ring-1 ring-gray-200">G</span>
         Sign in with Google
       </a>
@@ -170,10 +172,14 @@ export function LoginAccessForm() {
                 value={adminCode}
                 onChange={(event) => setAdminCode(event.target.value)}
                 placeholder="Administrator code"
-                type="password"
+                type={showAdminCode ? 'text' : 'password'}
                 required
               />
             </Field>
+            <button type="button" onClick={() => setShowAdminCode(!showAdminCode)} className="flex items-center gap-2 text-sm font-semibold text-slate-600">
+              {showAdminCode ? <EyeOff size={16} /> : <Eye size={16} />} {showAdminCode ? 'Hide code' : 'Show code'}
+            </button>
+            <p className="text-sm text-slate-500">Need help? Ask the administrator to approve your Google account in Users.</p>
 
             <button className={buttonClass('indigo')} disabled={status === 'loading'} type="submit">
               {status === 'loading' ? <Loader2 className="animate-spin" size={18} /> : <UserCheck size={18} />}
@@ -293,6 +299,10 @@ export function LoginAccessForm() {
                 required
               />
             </Field>
+            <button type="button" onClick={() => setShowAdminCode(!showAdminCode)} className="flex items-center gap-2 text-sm font-semibold text-slate-600">
+              {showAdminCode ? <EyeOff size={16} /> : <Eye size={16} />} {showAdminCode ? 'Hide code' : 'Show code'}
+            </button>
+            <p className="text-sm text-slate-500">Need help? Ask the administrator to approve your Google account in Users.</p>
 
             <button className={buttonClass('indigo')} disabled={status === 'loading'} type="submit">
               {status === 'loading' ? <Loader2 className="animate-spin" size={18} /> : <UserCheck size={18} />}
