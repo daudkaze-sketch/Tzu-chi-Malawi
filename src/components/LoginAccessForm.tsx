@@ -19,9 +19,12 @@ export function LoginAccessForm() {
   const [status, setStatus] = useState<FormStatus>('idle');
   const [message, setMessage] = useState(() => {
     const error = searchParams.get('error');
-    if (error === 'pending-approval') return 'Your Google account is waiting for administrator approval.';
+    if (error === 'pending-approval') return 'Your Google account is waiting for administrator approval. Daud must approve you in Users before you can enter.';
     if (error === 'google-not-configured') return 'Google sign-in is not configured yet. Use private access below.';
-    if (error) return 'Google sign-in failed. Please try again.';
+    if (error === 'google-state') return 'Google sign-in expired. Please tap Sign in with Google again.';
+    if (error === 'google-token') return 'Google could not confirm sign-in. Check Google redirect settings, then try again.';
+    if (error === 'google-profile' || error === 'google-email') return 'Google did not share a verified email. Use a Google account with verified email.';
+    if (error) return `Google sign-in failed (${error}). Please try again or use private access.`;
     return '';
   });
 
