@@ -115,14 +115,16 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const locale = chosenLocale ?? storedLocale;
 
   useEffect(() => {
-    try {
-      localStorage.setItem('locale', locale);
-    } catch {}
+    if (chosenLocale !== null) {
+      try {
+        localStorage.setItem('locale', chosenLocale);
+      } catch {}
+    }
     document.documentElement.lang = locale === 'zh-TW' ? 'zh-TW' : 'en';
     document.title =
       locale === 'zh-TW' ? translateToZhTW('Tzu Chi Malawi Office') : 'Tzu Chi Malawi Office';
     applyToSubtree(document.body, locale);
-  }, [locale]);
+  }, [locale, chosenLocale]);
 
   // Translate content that appears after navigation / data loading, and
   // restore/adopt originals when React updates a node.
