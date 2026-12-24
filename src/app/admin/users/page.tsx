@@ -2,9 +2,20 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
+import { ExportOptions, type ExportColumn } from '@/components/ExportOptions';
 
 type UserRow = { id: string; name: string | null; email: string | null; image: string | null;
   department: string | null; role: string; status: string; provider: string; createdAt: string };
+
+const userColumns: ExportColumn<UserRow>[] = [
+  { header: 'Name', accessor: (u) => u.name || '-' },
+  { header: 'Email', accessor: (u) => u.email || '-' },
+  { header: 'Department', accessor: (u) => u.department || '-' },
+  { header: 'Role', accessor: 'role' },
+  { header: 'Status', accessor: 'status' },
+  { header: 'Provider', accessor: 'provider' },
+  { header: 'Joined', accessor: (u) => new Date(u.createdAt).toLocaleDateString() },
+];
 
 export default function AdminUsersPage() {
   const [users, setUsers] = useState<UserRow[]>([]);
@@ -25,8 +36,15 @@ export default function AdminUsersPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-bold">Users &amp; Access Control</h1>
-      <p className="mt-1 text-sm text-gray-600">Approve Google sign-ins, set roles and departments, or block access.</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">Users &amp; Access Control</h1>
+          <p className="mt-1 text-sm text-gray-600">Approve Google sign-ins, set roles and departments, or block access.</p>
+        </div>
+        {users.length > 0 && (
+          <ExportOptions columns={userColumns} data={users} fileName="users" title="Users" />
+        )}
+      </div>
       {error && <p className="mt-4 rounded bg-red-50 p-3 text-red-700">{error}</p>}
       <div className="mt-6 space-y-3">
         {users.map((u) => (

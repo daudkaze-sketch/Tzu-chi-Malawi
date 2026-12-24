@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Upload, Camera, Video, X } from 'lucide-react';
+import { ExportOptions, type ExportColumn } from '@/components/ExportOptions';
 
 interface WorkReportMedia {
   id: string;
@@ -14,6 +15,15 @@ interface WorkReportMedia {
   filePath: string;
   createdAt: string;
 }
+
+const workReportColumns: ExportColumn<WorkReportMedia>[] = [
+  { header: 'Date', accessor: (m) => new Date(m.date).toLocaleDateString() },
+  { header: 'Title', accessor: 'title' },
+  { header: 'Type', accessor: 'type' },
+  { header: 'Department', accessor: 'department' },
+  { header: 'Description', accessor: (m) => m.description || '-' },
+  { header: 'File', accessor: 'filePath' },
+];
 
 export default function WorkReportsMediaPage() {
   const [media, setMedia] = useState<WorkReportMedia[]>([]);
@@ -137,13 +147,18 @@ export default function WorkReportsMediaPage() {
           <ArrowLeft size={20} />
           <span>Back to Media Department</span>
         </Link>
-        <button
-          onClick={() => setShowUploadForm(true)}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
-        >
-          <Upload size={20} />
-          <span>Upload Media</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {media.length > 0 && (
+            <ExportOptions columns={workReportColumns} data={media} fileName="work-reports-media" title="Work Reports Media" />
+          )}
+          <button
+            onClick={() => setShowUploadForm(true)}
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
+          >
+            <Upload size={20} />
+            <span>Upload Media</span>
+          </button>
+        </div>
       </div>
 
       <h1 className="text-3xl font-bold text-gray-800 mb-8">Work Reports Media</h1>

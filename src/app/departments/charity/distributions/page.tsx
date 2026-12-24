@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Plus, Truck, MapPin, Users, Package, X, CheckCircle, Edit2, Trash2 } from 'lucide-react';
+import { ExportOptions, type ExportColumn } from '@/components/ExportOptions';
 
 interface Distribution {
   id: string;
@@ -22,6 +23,20 @@ interface Distribution {
   createdAt: string;
   userId: string;
 }
+
+const distributionColumns: ExportColumn<Distribution>[] = [
+  { header: 'Date', accessor: (d) => new Date(d.date).toLocaleDateString() },
+  { header: 'Beneficiary', accessor: 'beneficiaryName' },
+  { header: 'Items Received', accessor: 'itemsReceived' },
+  { header: 'Quantity', accessor: 'quantity' },
+  { header: 'Type', accessor: 'distributionType' },
+  { header: 'Village', accessor: 'villageName' },
+  { header: 'District', accessor: 'district' },
+  { header: 'Location', accessor: 'location' },
+  { header: 'Purpose', accessor: 'purpose' },
+  { header: 'Follow-up Needed', accessor: (d) => (d.followUpNeeded ? 'Yes' : 'No') },
+  { header: 'Notes', accessor: (d) => d.notes || '-' },
+];
 
 export default function DistributionsPage() {
   const [distributions, setDistributions] = useState<Distribution[]>([]);
@@ -205,13 +220,18 @@ export default function DistributionsPage() {
           <ArrowLeft size={20} />
           <span>Back to Charity Department</span>
         </Link>
-        <button
-          onClick={() => setShowForm(true)}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
-        >
-          <Plus size={20} />
-          <span>New Distribution</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {distributions.length > 0 && (
+            <ExportOptions columns={distributionColumns} data={distributions} fileName="distributions" title="Distributions" />
+          )}
+          <button
+            onClick={() => setShowForm(true)}
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
+          >
+            <Plus size={20} />
+            <span>New Distribution</span>
+          </button>
+        </div>
       </div>
 
       <h1 className="text-3xl font-bold text-gray-800 mb-8">Distribution Activities</h1>
