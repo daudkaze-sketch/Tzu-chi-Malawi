@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { Building2, LockKeyhole, ShieldCheck } from 'lucide-react';
 
 import { LoginAccessForm } from '@/components/LoginAccessForm';
+import { LanguageSelector } from '@/lib/i18n';
 
 export default function LoginPage() {
   return (
@@ -47,9 +48,12 @@ export default function LoginPage() {
 
         <section className="flex items-center justify-center px-4 py-10 sm:px-8 lg:px-12">
           <div className="w-full max-w-3xl">
-            <div className="mb-6">
+            <div className="mb-6 flex items-start justify-between gap-4">
+              <div>
               <p className="text-sm font-semibold uppercase tracking-wide text-sky-700">Sign in</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">Access the office system</h2>
+              </div>
+              <LanguageSelector className="flex shrink-0 text-slate-700" />
             </div>
             <Suspense fallback={<div className="text-sm font-medium text-gray-500">Loading access form...</div>}>
               <LoginAccessForm />

@@ -12,6 +12,13 @@
     "step": "Step"
   },
   "nav": {
+    "dashboard": "Dashboard",
+    "dailyReports": "Daily Reports",
+    "attendance": "Attendance",
+    "tasks": "Tasks",
+    "inventory": "Inventory",
+    "announcements": "Announcements",
+    "users": "Users",
     "logout": "Logout",
     "operations": "Operations Console",
     "language": "Language"
