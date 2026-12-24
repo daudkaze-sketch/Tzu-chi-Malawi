@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { LockKeyhole, ShieldCheck } from 'lucide-react';
+import { LockKeyhole } from 'lucide-react';
 
 import { LoginAccessForm } from '@/components/LoginAccessForm';
 import { LanguageSelector } from '@/lib/i18n';
@@ -14,9 +14,9 @@ export default function LoginPage() {
           <div className="absolute -bottom-24 left-10 h-64 w-64 rounded-full bg-blue-300/10 blur-3xl" />
 
           <div className="relative flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-white/15">
+            <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-white ring-1 ring-white/15">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://tzuchivolunteer.tzuchi.org.sg/_resources/themes/tzsg/img/logo-tzuchi.png" alt="Tzu Chi" className="h-11 w-11 object-contain" />
+              <img src="https://tzuchivolunteer.tzuchi.org.sg/_resources/themes/tzsg/img/logo-tzuchi.png" alt="Tzu Chi" className="h-20 w-20 object-contain" />
             </div>
             <div>
               <p className="text-sm font-bold tracking-wide text-white">Tzu Chi Malawi</p>
@@ -25,8 +25,9 @@ export default function LoginPage() {
           </div>
 
           <div className="relative my-16 max-w-lg lg:my-0">
-            <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/15">
-              <ShieldCheck size={26} />
+            <div className="mb-8 flex h-40 w-40 items-center justify-center overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-white/20">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://tzuchivolunteer.tzuchi.org.sg/_resources/themes/tzsg/img/logo-tzuchi.png" alt="Tzu Chi" className="h-40 w-40 object-contain" />
             </div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-200">Private Access</p>
             <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
