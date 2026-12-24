@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { MapPin, Plus, Edit2, Trash2, Users, Calendar } from 'lucide-react';
+import { ExportOptions, type ExportColumn } from '@/components/ExportOptions';
 
 interface Village {
   id: string;
@@ -16,6 +17,14 @@ interface Village {
 interface VillageWithEdit extends Village {
   isEditing?: boolean;
 }
+
+const villageColumns: ExportColumn<Village>[] = [
+  { header: 'Village', accessor: 'name' },
+  { header: 'District', accessor: 'district' },
+  { header: 'Active Volunteers', accessor: 'activeVolunteers' },
+  { header: 'Created', accessor: (v) => new Date(v.createdAt).toLocaleDateString() },
+  { header: 'Updated', accessor: (v) => new Date(v.updatedAt).toLocaleDateString() },
+];
 
 export default function VillagesManagementCard() {
   const [villages, setVillages] = useState<VillageWithEdit[]>([]);
@@ -150,6 +159,10 @@ export default function VillagesManagementCard() {
           <MapPin className="w-6 h-6 text-blue-600" />
           <h2 className="text-2xl font-bold text-gray-800">Villages & Volunteers</h2>
         </div>
+        <div className="flex flex-wrap items-center gap-3">
+          {villages.length > 0 && (
+            <ExportOptions columns={villageColumns} data={villages} fileName="villages-volunteers" title="Villages & Volunteers" />
+          )}
         <button
           onClick={() => {
             setEditingId(null);
@@ -161,6 +174,7 @@ export default function VillagesManagementCard() {
           <Plus size={18} />
           Add Village
         </button>
+        </div>
       </div>
 
       {/* Form */}

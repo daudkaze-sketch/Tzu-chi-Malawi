@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Megaphone, Plus } from 'lucide-react';
 import { useLocale } from '@/lib/i18n';
+import { ExportOptions, type ExportColumn } from '@/components/ExportOptions';
 
 interface Announcement {
   id: string;
@@ -14,6 +15,15 @@ interface Announcement {
   priorityLevel?: string;
   user?: { name?: string; email?: string };
 }
+
+const announcementColumns: ExportColumn<Announcement>[] = [
+  { header: 'Date', accessor: (a) => new Date(a.date).toLocaleDateString() },
+  { header: 'Title', accessor: 'title' },
+  { header: 'Type', accessor: (a) => a.type || 'Announcement' },
+  { header: 'Priority', accessor: (a) => a.priorityLevel || '-' },
+  { header: 'Posted By', accessor: (a) => a.user?.name || 'Staff' },
+  { header: 'Message', accessor: (a) => a.messageContent || '-' },
+];
 
 export default function AnnouncementsPage() {
   const { t } = useLocale();
@@ -44,6 +54,10 @@ export default function AnnouncementsPage() {
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold text-gray-800">{t('announcements.title')}</h1>
+        <div className="flex flex-wrap items-center gap-3">
+          {announcements.length > 0 && (
+            <ExportOptions columns={announcementColumns} data={announcements} fileName="announcements" title="Announcements" />
+          )}
         <Link
           href="/announcements/new"
           className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition"
@@ -52,6 +66,7 @@ export default function AnnouncementsPage() {
           <span>Post News</span>
           <span>{t('announcements.postNews')}</span>
         </Link>
+        </div>
       </div>
 
       {announcements.length === 0 ? (

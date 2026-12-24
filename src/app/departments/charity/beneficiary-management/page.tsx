@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Plus, Users, FileUp, AlertCircle, X, Download, Edit, Trash2 } from 'lucide-react';
+import { ExportOptions, type ExportColumn } from '@/components/ExportOptions';
 
 interface BeneficiaryRecord {
   id: string;
@@ -22,6 +23,22 @@ interface BeneficiaryRecord {
   createdAt: string;
   userId: string;
 }
+
+const beneficiaryColumns: ExportColumn<BeneficiaryRecord>[] = [
+  { header: 'Name', accessor: 'name' },
+  { header: 'Identifier', accessor: 'identifier' },
+  { header: 'Phone', accessor: 'phone' },
+  { header: 'Address', accessor: 'address' },
+  { header: 'Family Size', accessor: 'familySize' },
+  { header: 'Category', accessor: 'category' },
+  { header: 'Priority', accessor: 'priority' },
+  { header: 'Status', accessor: 'status' },
+  { header: 'Registered', accessor: (b) => new Date(b.registrationDate).toLocaleDateString() },
+  { header: 'Need', accessor: 'needDescription' },
+  { header: 'Target Support', accessor: 'targetSupport' },
+  { header: 'Support Provided', accessor: 'supportProvided' },
+  { header: 'Assessment Notes', accessor: 'assessmentNotes' },
+];
 
 export default function BeneficiaryManagementPage() {
   const [beneficiaries, setBeneficiaries] = useState<BeneficiaryRecord[]>([]);
@@ -271,7 +288,10 @@ export default function BeneficiaryManagementPage() {
           <ArrowLeft size={20} />
           <span>Back to Charity Department</span>
         </Link>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {filteredBeneficiaries.length > 0 && (
+            <ExportOptions columns={beneficiaryColumns} data={filteredBeneficiaries} fileName="beneficiaries" title="Beneficiaries" />
+          )}
           <button
             onClick={() => setShowBulkImport(true)}
             className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex items-center space-x-2"

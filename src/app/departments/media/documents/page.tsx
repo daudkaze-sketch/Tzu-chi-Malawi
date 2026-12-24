@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Upload, FileText, X, Download, Eye, File } from 'lucide-react';
+import { ExportOptions, type ExportColumn } from '@/components/ExportOptions';
 
 interface Document {
   id: string;
@@ -14,6 +15,15 @@ interface Document {
   filePath: string;
   createdAt: string;
 }
+
+const documentColumns: ExportColumn<Document>[] = [
+  { header: 'Date', accessor: (d) => new Date(d.date).toLocaleDateString() },
+  { header: 'Title', accessor: 'title' },
+  { header: 'Type', accessor: 'type' },
+  { header: 'Department', accessor: 'department' },
+  { header: 'Description', accessor: (d) => d.description || '-' },
+  { header: 'File', accessor: 'filePath' },
+];
 
 export default function DocumentsPage() {
   const [documents, setDocuments] = useState<Document[]>([]);
@@ -162,13 +172,18 @@ export default function DocumentsPage() {
           <ArrowLeft size={20} />
           <span>Back to Media Department</span>
         </Link>
-        <button
-          onClick={() => setShowUploadForm(true)}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
-        >
-          <Upload size={20} />
-          <span>Upload Documents</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {documents.length > 0 && (
+            <ExportOptions columns={documentColumns} data={documents} fileName="media-documents" title="Media Documents" />
+          )}
+          <button
+            onClick={() => setShowUploadForm(true)}
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2"
+          >
+            <Upload size={20} />
+            <span>Upload Documents</span>
+          </button>
+        </div>
       </div>
 
       <h1 className="text-3xl font-bold text-gray-800 mb-8">Document Center</h1>
